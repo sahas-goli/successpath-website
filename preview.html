@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuccessPath | Math, science and computer science coaching in Tracy, CA</title>
+<meta name="description" content="SuccessPath coaches students of every grade in math, science and computer science, including AP exams. Classes in person in Tracy, CA and online.">
+<meta property="og:title" content="SuccessPath">
+<meta property="og:description" content="Math, science and computer science coaching for every grade, including AP exams. In person in Tracy, CA and online.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#edf3e3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317362a'/%3E%3Cpath d='M5 26Q16 26 26 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='17' r='5' fill='%23f7cf4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #edf3e3;
+    --grid: #d3dfc6;
+    --ink: #17251c;
+    --muted: #435247;
+    --board: #17362a;
+    --green: #1f7a4d;
+    --yellow: #f7cf4a;
+    --red: #b93220;
+    --line: #d9e0d3;
+    --curve: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 500 16px/24px Manrope, system-ui, sans-serif; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, pre { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+  h1 { font-size: 48px; line-height: 1; letter-spacing: -.03em; }
+  h2 { font-size: 36px; line-height: 40px; letter-spacing: -.02em; }
+  h3 { font-size: 24px; line-height: 32px; letter-spacing: -.01em; }
+  p { text-wrap: pretty; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--muted); max-width: 520px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 0; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+  .skip { position: absolute; left: 16px; top: -64px; z-index: 20; background: #fff; color: var(--ink); padding: 12px 16px; border-radius: 8px; }
+  .skip:focus { top: 16px; }
+
+  /* Phones get the menu at the bottom, within thumb reach. Wider screens get it at the top. */
+  nav { position: fixed; z-index: 10; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; padding: 4px; border-radius: 16px; background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line); }
+  nav a { padding: 12px; border-radius: 12px; color: var(--ink); text-decoration: none; white-space: nowrap; font-weight: 600; font-size: 14px; line-height: 20px; transition: background-color .3s var(--curve), color .3s var(--curve); }
+  nav a:hover { background: var(--paper); }
+  nav a[aria-current] { background: var(--board); color: #fff; }
+
+  /* hero: a sheet of graph paper with y = x² on it */
+  .hero { position: relative; padding: 0; overflow: hidden; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 32px 32px; }
+  .logo { display: inline-block; padding: 24px 0; font-weight: 700; font-size: 20px; line-height: 28px; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+  h1 br { display: none; }
+  .intro .lead { margin-top: 24px; }
+  .btn { display: inline-block; margin-top: 32px; padding: 12px 24px; border-radius: 12px; background: var(--board); color: #fff; font-weight: 600; text-decoration: none; transition: background-color .3s var(--curve), transform .3s var(--curve); }
+  .btn:hover { background: var(--green); }
+  .btn:active { transform: scale(.98); }
+
+  /* The plot shows x from 0 to 3.4 and y from 0 to 10. --x and --y are fractions of that. */
+  .plot { --x: .3676; --y: .15625; position: relative; container-type: size; height: 280px; margin-top: 24px; border-bottom: 2px solid var(--ink); }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .plot path { fill: none; stroke: var(--muted); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .plot .done { clip-path: inset(-8px calc(100% - var(--x) * 100%) -8px 0); }
+  .plot .done path { stroke: var(--green); stroke-width: 6; }
+  .dot, .tangent { position: absolute; left: 0; bottom: 0; transform: translate(calc(var(--x) * 100cqw), calc(var(--y) * -100cqh)); pointer-events: none; }
+  .dot::after { content: ""; position: absolute; width: 24px; height: 24px; margin: -12px; border-radius: 50%; background: var(--yellow); border: 3px solid var(--ink); }
+  .tangent::after { content: ""; position: absolute; width: 192px; height: 3px; margin: -1.5px -96px; border-radius: 2px; background: var(--red); transform: rotate(var(--tilt, 0deg)); }
+  html:not(.js) .tangent { display: none; }
+  .stage { position: absolute; left: calc(var(--sx) * 100%); bottom: calc(var(--sy) * 100%); font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; transform: translate(20px, 32px); }
+  .stage:first-of-type { transform: translate(-50%, -16px); }
+  .stage::before { content: ""; position: absolute; left: -26px; top: -18px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+  .stage:first-of-type::before { left: calc(50% - 6px); top: 30px; }
+
+  .readout { padding-top: 48px; padding-bottom: 48px; }
+  .readout label { display: block; font-weight: 600; font-size: 14px; line-height: 20px; }
+  .readout input { display: block; width: 100%; height: 40px; margin: 0; accent-color: var(--board); cursor: grab; }
+  html:not(.js) :is(.readout label, .readout input) { display: none; }
+  .readout strong { display: block; font-weight: 600; font-size: 20px; line-height: 28px; }
+  .readout small { display: block; margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .readout b { font-weight: 600; color: var(--red); font-variant-numeric: tabular-nums; }
+
+  /* subjects */
+  .subject { display: grid; gap: 24px; padding: 40px 0; border-top: 1px solid var(--line); }
+  .subjects { margin-top: 48px; }
+  .subject li { padding: 4px 0; color: var(--muted); }
+  .subject figure { height: 184px; border-radius: 16px; background: var(--paper); overflow: hidden; display: grid; place-items: center; }
+  .subject svg { width: 100%; max-width: 336px; height: auto; padding: 0 8px; }
+  .subject svg * { vector-effect: non-scaling-stroke; }
+  .thin { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .thick { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
+  .ball { fill: var(--yellow); stroke: var(--ink); stroke-width: 2.5; }
+  .turn { transform-origin: 80px 80px; }
+  .swing { transform-origin: 160px 16px; transform: rotate(30deg); }
+  pre { font: 500 14px/24px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre i { font-style: normal; color: var(--green); }
+
+  /* grades, on the blackboard */
+  .board { background: var(--board); color: #fff; }
+  .board h2 { max-width: 680px; font-size: 36px; line-height: 40px; }
+  .stairs { margin-top: 64px; display: grid; gap: 40px; }
+  .stairs li { position: relative; padding-top: 24px; }
+  .stairs li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 2px; background: var(--yellow); transform-origin: 0 50%; }
+  .stairs p { margin-top: 8px; color: #c5d4cb; }
+
+  /* AP formula sheet */
+  .sheet { margin-top: 48px; display: grid; gap: 48px; }
+  .sheet div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .sheet dl { margin-top: 16px; }
+  .sheet dt { font-weight: 500; }
+  .sheet dd { color: var(--green); }
+
+  /* where */
+  .where { background: var(--yellow); }
+  .where .two { margin-top: 48px; display: grid; gap: 32px; }
+  .where svg { display: block; width: 32px; height: 32px; margin-bottom: 12px; fill: currentColor; }
+
+  footer { background: var(--ink); color: #c5d4cb; padding: 32px 0 96px; font-size: 14px; line-height: 20px; }
+
+  @media (min-width: 768px) {
+    h2, .board h2 { font-size: 48px; line-height: 1.05; }
+    section { padding: 96px 0; }
+    nav { bottom: auto; top: 16px; }
+    nav a { padding: 12px 16px; }
+    .subject h3 { font-size: 30px; line-height: 36px; }
+    .subject { grid-template-columns: 1fr 1fr 336px; align-items: center; gap: 32px; }
+    .stairs { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .stairs li { margin-top: calc((3 - var(--i)) * 48px); }
+    .sheet { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .where .two { grid-template-columns: 1fr 1fr; }
+    footer { padding-bottom: 32px; }
+  }
+  @media (min-width: 640px) { h1 { font-size: 60px; } h1 br { display: inline; } }
+  @media (max-width: 639px) { .stage:nth-of-type(4) { transform: translate(calc(-100% - 12px), 0); } .stage:nth-of-type(4)::before { left: calc(100% + 6px); top: 14px; } }
+  @media (max-width: 359px) { nav a { padding: 12px 8px; } h1 { font-size: 36px; } }
+
+  /* Wide screens: the curve stays low on the left, so the headline sits above it. */
+  @media (min-width: 1180px) {
+    .hero { height: 720px; }
+    .intro { position: relative; z-index: 2; padding-top: 24px; }
+    .intro .lead { max-width: 440px; }
+    .plot { position: absolute; left: 0; right: 0; top: 0; bottom: 80px; height: auto; margin: 0; }
+    .readout { position: absolute; z-index: 2; right: max(24px, calc(50vw - 576px)); bottom: 40px; width: 336px; padding: 16px 24px 24px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+  }
+
+  /* Scrolling drives the figures. Browsers without support, and people who prefer less motion, see them still. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .turn, .wave, .level, .swing, pre span { animation: linear both; animation-timeline: --figure; animation-range: cover 10% cover 90%; }
+      .subject figure { view-timeline: --figure; }
+      .turn { animation-name: turn; }
+      .wave { animation-name: wave; }
+      .level { animation-name: level; }
+      .swing { animation-name: swing; }
+      pre span { animation-name: appear; animation-range: cover calc(26% + var(--i) * 10%) cover calc(28% + var(--i) * 10%); }
+
+      .board h2 { view-timeline: --words; }
+      .board h2 span { animation: appear linear both; animation-timeline: --words; animation-range: cover calc(12% + var(--i) * 3%) cover calc(18% + var(--i) * 3%); }
+      .stairs { view-timeline: --stairs; }
+      .stairs li::before { animation: draw var(--curve) both; animation-timeline: --stairs; animation-range: cover calc(14% + var(--i) * 9%) cover calc(26% + var(--i) * 9%); }
+    }
+  }
+  @keyframes turn { to { transform: rotate(-360deg); } }
+  @keyframes wave { to { transform: translateX(160px); } }
+  @keyframes level {
+    0%, 50%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(.39, .575, .565, 1); }
+    25% { transform: translateY(-50px); animation-timing-function: cubic-bezier(.47, 0, .745, .715); }
+    75% { transform: translateY(50px); animation-timing-function: cubic-bezier(.47, 0, .745, .715); }
+  }
+  @keyframes swing {
+    0%, 50%, 100% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+    25%, 75% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+  }
+  @keyframes appear { from { opacity: .3; } }
+  @keyframes draw { from { transform: scaleX(0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
+  <a href="#subjects">Subjects</a>
+  <a href="#grades">Grades</a>
+  <a href="#ap">AP exams</a>
+  <a href="#where">Where</a>
+</nav>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap intro">
+      <a class="logo" href="#main">SuccessPath</a>
+      <h1>From first lessons<br> to AP exam day</h1>
+      <p class="lead">SuccessPath coaches students of every grade in math, science and computer science. Classes are in person in Tracy, CA and online.</p>
+      <a class="btn" href="#subjects">See what we teach</a>
+    </div>
+
+    <div class="plot" aria-hidden="true">
+      <svg viewBox="0 0 340 100" preserveAspectRatio="none"><path d="M0 100Q158.1 100 316.2 0"/></svg>
+      <svg class="done" viewBox="0 0 340 100" preserveAspectRatio="none"><path d="M0 100Q158.1 100 316.2 0"/></svg>
+      <span class="stage" style="--sx:.1471;--sy:.025">Elementary</span>
+      <span class="stage" style="--sx:.3676;--sy:.15625">Middle school</span>
+      <span class="stage" style="--sx:.5882;--sy:.4">High school</span>
+      <span class="stage" style="--sx:.7647;--sy:.676">AP exams</span>
+      <span class="tangent"></span>
+      <span class="dot"></span>
+    </div>
+
+    <div class="wrap readout">
+      <label for="step">Slide along the path</label>
+      <input id="step" type="range" min="0" max="3.1" step="0.01" value="1.25" aria-valuetext="Middle school">
+      <strong id="stage">Middle school</strong>
+      <span id="topic">Prealgebra and algebra</span>
+      <small>This path is y = x². Its slope here is <b id="slope">2.5</b>. Finding that slope is calculus.</small>
+    </div>
+  </section>
+
+  <section id="subjects">
+    <div class="wrap">
+      <h2>What we teach</h2>
+      <div class="subjects">
+        <div class="subject">
+          <h3>Math</h3>
+          <ul>
+            <li>Arithmetic and number sense</li>
+            <li>Prealgebra and algebra</li>
+            <li>Geometry and trigonometry</li>
+            <li>Precalculus, calculus and statistics</li>
+          </ul>
+          <figure aria-hidden="true">
+            <svg viewBox="0 0 320 160">
+              <clipPath id="right"><path d="M160 0h144v160H160z"/></clipPath>
+              <circle class="thin" cx="80" cy="80" r="50"/>
+              <path class="thin" d="M160 80h144"/>
+              <g clip-path="url(#right)"><path class="thick wave" d="M0 80c29.1 66.7 50.9 66.7 80 0s50.9-66.7 80 0 50.9 66.7 80 0 50.9-66.7 80 0"/></g>
+              <g class="turn"><path class="thin" d="M80 80h50"/><circle class="ball" cx="130" cy="80" r="8"/></g>
+              <g class="level"><circle class="ball" cx="160" cy="80" r="8"/></g>
+            </svg>
+          </figure>
+        </div>
+        <div class="subject">
+          <h3>Science</h3>
+          <ul>
+            <li>General science</li>
+            <li>Physics</li>
+          </ul>
+          <figure aria-hidden="true">
+            <svg viewBox="0 0 320 160">
+              <path class="thin" d="M112 16h96M160 16v110" stroke-dasharray="4 4"/>
+              <path class="thin" d="M105 111.3A110 110 0 0 0 215 111.3"/>
+              <g class="swing"><path class="thick" d="M160 16v110"/><circle class="ball" cx="160" cy="126" r="16"/></g>
+            </svg>
+          </figure>
+        </div>
+        <div class="subject">
+          <h3>Computer science</h3>
+          <ul>
+            <li>Coding fundamentals</li>
+            <li>Programming in Python and Java</li>
+            <li>Problem solving and algorithms</li>
+          </ul>
+          <figure aria-hidden="true">
+<pre><i>for</i> n <i>in</i> [1, 2, 3]:
+    <i>print</i>("Step", n)
+
+<span style="--i:0">Step 1</span>
+<span style="--i:1">Step 2</span>
+<span style="--i:2">Step 3</span></pre>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="grades" class="board">
+    <div class="wrap">
+      <h2><span style="--i:0">Start</span> <span style="--i:1">where</span> <span style="--i:2">you</span> <span style="--i:3">are.</span> <span style="--i:4">Climb</span> <span style="--i:5">one</span> <span style="--i:6">step</span> <span style="--i:7">at</span> <span style="--i:8">a</span> <span style="--i:9">time.</span></h2>
+      <ol class="stairs">
+        <li style="--i:0"><h3>Elementary</h3><p>Strong foundations and confidence.</p></li>
+        <li style="--i:1"><h3>Middle school</h3><p>Getting ready for advanced topics.</p></li>
+        <li style="--i:2"><h3>High school</h3><p>Help with coursework, tests and grades.</p></li>
+        <li style="--i:3"><h3>AP exams</h3><p>Focused preparation for exam day.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="ap">
+    <div class="wrap">
+      <h2>AP exam preparation</h2>
+      <div class="sheet">
+        <div style="display:block;border:0;padding:0">
+          <h3>Math</h3>
+          <dl>
+            <div><dt>AP Precalculus</dt><dd aria-hidden="true">sin²θ + cos²θ = 1</dd></div>
+            <div><dt>AP Calculus AB and BC</dt><dd aria-hidden="true">d/dx x² = 2x</dd></div>
+            <div><dt>AP Statistics</dt><dd aria-hidden="true">z = (x − μ) / σ</dd></div>
+          </dl>
+        </div>
+        <div style="display:block;border:0;padding:0">
+          <h3>Science</h3>
+          <dl>
+            <div><dt>AP Physics 1</dt><dd aria-hidden="true">F = ma</dd></div>
+            <div><dt>AP Physics 2</dt><dd aria-hidden="true">PV = nRT</dd></div>
+            <div><dt>AP Physics C</dt><dd aria-hidden="true">F = dp/dt</dd></div>
+          </dl>
+        </div>
+        <div style="display:block;border:0;padding:0">
+          <h3>Computer science</h3>
+          <dl>
+            <div><dt>AP Computer Science A</dt><dd aria-hidden="true">i++</dd></div>
+            <div><dt>AP Computer Science Principles</dt><dd aria-hidden="true">1010₂ = 10</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="where" class="where">
+    <div class="wrap">
+      <h2>Come to class in Tracy or join online</h2>
+      <div class="two">
+        <div>
+          <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg>
+          <h3>In person</h3>
+          <p>Classes are held in Tracy, California.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Z"/></svg>
+          <h3>Online</h3>
+          <p>Learn from home, wherever you are.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 SuccessPath</div></footer>
+
+<script>
+  // [from x, stage, topic]
+  const STAGES = [
+    [0, 'Elementary', 'Arithmetic and number sense'],
+    [.875, 'Middle school', 'Prealgebra and algebra'],
+    [1.625, 'High school', 'Geometry and trigonometry'],
+    [2.3, 'AP exams', 'AP Calculus, Physics and more'],
+  ];
+  const $ = s => document.querySelector(s);
+  const hero = $('.hero'), plot = $('.plot'), slider = $('#step');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let x = still.matches ? 1.25 : 0, target = 1.25, running = false;
+
+  function draw() {
+    const { width, height } = plot.getBoundingClientRect();
+    const [, stage, topic] = STAGES.findLast(s => x >= s[0]);
+    plot.style.setProperty('--x', x / 3.4);
+    plot.style.setProperty('--y', x * x / 10);
+    plot.style.setProperty('--tilt', -Math.atan2(2 * x / 10 * height, width / 3.4) + 'rad');
+    $('#stage').textContent = stage;
+    $('#topic').textContent = topic;
+    $('#slope').textContent = (2 * x).toFixed(1);
+    slider.setAttribute('aria-valuetext', stage);
+  }
+  function tick() {
+    x += (target - x) * (still.matches ? 1 : .12);
+    if (Math.abs(target - x) < .004) x = target;
+    draw();
+    running = x !== target;
+    if (running) requestAnimationFrame(tick);
+  }
+  function go(to) {
+    target = Math.min(Math.max(to, 0), 3.1);
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+
+  slider.addEventListener('input', () => go(+slider.value));
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || e.target.closest('.readout')) return;
+    const box = plot.getBoundingClientRect();
+    go((e.clientX - box.left) / box.width * 3.4);
+    slider.value = target;
+  });
+  addEventListener('resize', draw);
+  draw();
+  go(1.25);
+
+  const links = [...document.querySelectorAll('nav a')];
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    const link = links.find(a => a.hash === '#' + e.target.id);
+    e.isIntersecting ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current');
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  links.forEach(a => spy.observe($(a.hash)));
+</script>
+</body>
+</html>
